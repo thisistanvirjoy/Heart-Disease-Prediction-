@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <h1>Heart Disease Prediction Analysis Dashboard</h1>
+            <p class="subtitle">Cleveland Heart Disease Dataset - 297 patients after cleaning</p>
+        </header>
+
+        <!-- Key Statistics Cards -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">297</div>
+                    <div class="stat-label">Total Patients</div>
+                </div>
+                <div class="stat-card stat-card--warning">
+                    <div class="stat-number">160 (54%)</div>
+                    <div class="stat-label">Heart Disease Cases</div>
+                </div>
+                <div class="stat-card stat-card--success">
+                    <div class="stat-number">137 (46%)</div>
+                    <div class="stat-label">No Heart Disease</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">13</div>
+                    <div class="stat-label">Features Analyzed</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Visualizations Section -->
+        <section class="charts-section">
+            <h2>Key Visualizations</h2>
+            
+            <div class="charts-grid">
+                <!-- Age Distribution Chart -->
+                <div class="chart-card">
+                    <h3>Age Distribution</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Gender Distribution Chart -->
+                <div class="chart-card">
+                    <h3>Gender Distribution</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Heart Disease by Age Group Chart -->
+                <div class="chart-card chart-card--full">
+                    <h3>Heart Disease Prevalence by Age Group</h3>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <canvas id="ageGroupChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Importance Section -->
+        <section class="features-section">
+            <h2>Analyzed Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <strong>Age</strong> - Age of the patient
+                </div>
+                <div class="feature-item">
+                    <strong>Sex</strong> - Gender (1 = male, 0 = female)
+                </div>
+                <div class="feature-item">
+                    <strong>Chest Pain Type (cp)</strong> - Type of chest pain experienced
+                </div>
+                <div class="feature-item">
+                    <strong>Resting Blood Pressure</strong> - Resting blood pressure in mm Hg
+                </div>
+                <div class="feature-item">
+                    <strong>Cholesterol</strong> - Serum cholesterol in mg/dl
+                </div>
+                <div class="feature-item">
+                    <strong>Fasting Blood Sugar</strong> - Fasting blood sugar > 120 mg/dl
+                </div>
+                <div class="feature-item">
+                    <strong>Resting ECG</strong> - Resting electrocardiographic results
+                </div>
+                <div class="feature-item">
+                    <strong>Max Heart Rate</strong> - Maximum heart rate achieved
+                </div>
+                <div class="feature-item">
+                    <strong>Exercise Induced Angina</strong> - Exercise induced angina
+                </div>
+                <div class="feature-item">
+                    <strong>ST Depression</strong> - ST depression induced by exercise
+                </div>
+                <div class="feature-item">
+                    <strong>Slope</strong> - Slope of peak exercise ST segment
+                </div>
+                <div class="feature-item">
+                    <strong>Major Vessels</strong> - Number of major vessels colored by fluoroscopy
+                </div>
+                <div class="feature-item">
+                    <strong>Thalassemia</strong> - Thalassemia type
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary Section -->
+        <section class="summary-section">
+            <h2>Key Findings</h2>
+            <div class="summary-card">
+                <ul class="findings-list">
+                    <li>Heart disease affects approximately 54% of patients in the dataset</li>
+                    <li>Male patients show higher prevalence of heart disease</li>
+                    <li>Peak incidence occurs in the 50-59 age group</li>
+                    <li>13 clinical features were analyzed for prediction modeling</li>
+                    <li>Dataset was cleaned from 303 to 297 patients by removing missing values</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
